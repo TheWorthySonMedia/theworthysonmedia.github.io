@@ -210,14 +210,17 @@
         flex-direction: column;
       }
 
-      .sidebar {
-        width: 100%;
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
+      .main-column {
+        order: 1;
+        padding: 20px 14px 36px;
       }
 
-      .main-column {
-        padding: 20px 14px 36px;
+      .sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: none;
       }
 
       .site-header h1 {

@@ -1,2 +1,2 @@
-# smartworkhq.github.io
-SmartWork HQ blog
+# theworthysonmedia.github.io
+The Worthy Son Media blog

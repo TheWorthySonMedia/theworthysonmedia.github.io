@@ -128,6 +128,51 @@
       color: var(--text-white);
     }
 
+    .site-header h1 a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--text-white) 0%,
+        var(--text-white) 33.33%,
+        var(--accent) 33.33%,
+        var(--accent) 66.66%,
+        var(--text-white) 66.66%,
+        var(--text-white) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      animation: sweep-out 0.35s ease forwards;
+    }
+
+    .site-header h1 a:hover,
+    .site-header h1 a:focus-visible {
+      animation: sweep-in 0.35s ease forwards;
+      text-decoration: none;
+    }
+
+    @keyframes sweep-in {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: 50% 0;
+      }
+    }
+
+    @keyframes sweep-out {
+      from {
+        background-position: 50% 0;
+      }
+      to {
+        background-position: 0% 0;
+      }
+    }
+
     .site-header p {
       margin: 0 0 18px 0;
       color: var(--accent);
@@ -257,7 +302,7 @@
 
     <div class="main-column">
       <header class="site-header">
-        <h1>The Worthy Son Media</h1>
+        <h1><a href="index.html">The Worthy Son Media</a></h1>
         <p>Tech, AI Tools &amp; Everyday Productivity</p>
         <nav class="top-nav" aria-label="Primary Navigation">
           <a href="about.html">About Us</a>

@@ -3,39 +3,277 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical guides on AI tools, software, tech workflows, and modern productivity.">
   <title>SmartWork HQ | Tech, AI &amp; Productivity Guides</title>
   <!-- PASTE GOOGLE SEARCH CONSOLE META TAG RIGHT BELOW THIS LINE -->
 
   <!-- PASTE GOOGLE ANALYTICS 4 (GA4) SCRIPT RIGHT BELOW THIS LINE -->
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon+SC:ital@1&family=Roboto:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 780px; margin: 0 auto; padding: 24px 20px; line-height: 1.65; color: #1f2937; background: #f9fafb; }
-    header { background: #111827; color: #ffffff; padding: 32px 24px; border-radius: 10px; margin-bottom: 32px; }
-    header h1 { margin: 0 0 8px 0; font-size: 28px; }
-    header p { margin: 0; color: #d1d5db; font-size: 16px; }
-    .post-card { background: #ffffff; padding: 20px 24px; border-radius: 8px; border: 1px solid #e5e7eb; margin-bottom: 18px; }
-    .post-card h2 { margin: 0 0 8px 0; font-size: 20px; }
-    .post-card a { color: #2563eb; text-decoration: none; }
-    .post-card a:hover { text-decoration: underline; }
-    .post-card p { margin: 0; color: #4b5563; font-size: 15px; }
-    footer { text-align: center; margin-top: 40px; font-size: 13px; color: #6b7280; }
+    :root {
+      --bg-main: #000000;
+      --card-bg: #1d1d1d;
+      --accent: #00ffff;
+      --link-color: #1ef3f3;
+      --text-main: #cbcbcb;
+      --text-white: #ffffff;
+      --border-subtle: #333333;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--link-color);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--card-bg);
+      padding: 28px 20px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-box {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .sidebar-box:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .sidebar-box h3 {
+      margin: 0 0 12px 0;
+      color: var(--text-white);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-box p,
+    .sidebar-box li {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .sidebar-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-box li {
+      margin-bottom: 8px;
+    }
+
+    .main-column {
+      flex: 1;
+      padding: 28px 24px 48px;
+      min-width: 0;
+    }
+
+    .site-header {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 10px 0;
+      font-family: 'IM Fell French Canon SC', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 1.15;
+      color: var(--text-white);
+    }
+
+    .site-header p {
+      margin: 0 0 18px 0;
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .top-nav a {
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .post-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+
+    .post-card h2 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .post-card h2 a {
+      color: var(--text-white);
+    }
+
+    .post-card h2 a:hover {
+      color: var(--accent);
+    }
+
+    .post-card p {
+      margin: 0 0 14px 0;
+      color: var(--text-main);
+    }
+
+    .read-more {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .quote-note {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-main);
+      background-color: rgba(29, 29, 29, 0.7);
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 800px) {
+      .layout-wrapper {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .main-column {
+        padding: 20px 14px 36px;
+      }
+
+      .site-header h1 {
+        font-size: 30px;
+      }
+
+      .post-card {
+        padding: 20px 18px;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>SmartWork HQ</h1>
-    <p>Practical guides on AI tools, software, tech workflows, and modern productivity.</p>
-  </header>
+  <div class="layout-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3>About SmartWork HQ</h3>
+        <p>Practical guides on AI tools, software, tech workflows, and modern productivity.</p>
+      </div>
 
-  <main>
-    <article class="post-card">
-      <h2><a href="5-free-ai-tools.html">5 Free AI Tools That Actually Save Time on Daily Work</a></h2>
-      <p>A practical breakdown of free AI apps you can use today for writing, research, and task management.</p>
-    </article>
-  </main>
+      <div class="sidebar-box">
+        <h3>Categories</h3>
+        <ul>
+          <li><a href="index.html">AI Tools</a></li>
+          <li><a href="index.html">Productivity</a></li>
+          <li><a href="index.html">Tech Guides</a></li>
+        </ul>
+      </div>
 
-  <footer>
-    <p>© 2026 SmartWork HQ</p>
-  </footer>
+      <div class="sidebar-box">
+        <h3>Language Tip</h3>
+        <p>Non-English readers can use their browser's built-in page translation or a third-party translation widget when added.</p>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="site-header">
+        <h1>SmartWork HQ</h1>
+        <p>Tech, AI Tools &amp; Everyday Productivity</p>
+        <nav class="top-nav" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <article class="post-card">
+          <h2><a href="5-free-ai-tools.html">5 Free AI Tools That Actually Save Time on Daily Work</a></h2>
+          <p>A practical breakdown of free AI tools you can use for writing, research, summaries, and organizing daily tasks.</p>
+          <a class="read-more" href="5-free-ai-tools.html">Keep Reading</a>
+        </article>
+
+        <div class="quote-note">
+          <strong>What is man, that thou art mindful of him? Psalm 8:4</strong>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>© 2026 SmartWork HQ. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
 </body>
 </html>

@@ -98,6 +98,10 @@
       margin-bottom: 8px;
     }
 
+    #google_translate_element {
+      margin-top: 8px;
+    }
+
     .main-column {
       flex: 1;
       padding: 28px 24px 48px;
@@ -241,8 +245,17 @@
       </div>
 
       <div class="sidebar-box">
-        <h3>Language Tip</h3>
-        <p>Non-English readers can use their browser's built-in page translation or a third-party translation widget when added.</p>
+        <h3>Translate this Blog</h3>
+        <div id="google_translate_element"></div>
+        <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            layout: google.translate.TranslateElement.InlineLayout.VERTICAL
+          }, 'google_translate_element');
+        }
+        </script>
+        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
       </div>
     </aside>
 

@@ -40,12 +40,29 @@
     }
 
     a {
-      color: var(--link-color);
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
       text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
     }
 
-    a:hover {
-      color: var(--accent);
+    a:hover,
+    a:focus-visible {
+      animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
 

@@ -12,7 +12,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon+SC:ital@1&family=Roboto:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon+SC&family=Roboto:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -154,24 +154,6 @@
       text-decoration: none;
     }
 
-    @keyframes sweep-in {
-      from {
-        background-position: 100% 0;
-      }
-      to {
-        background-position: 50% 0;
-      }
-    }
-
-    @keyframes sweep-out {
-      from {
-        background-position: 50% 0;
-      }
-      to {
-        background-position: 0% 0;
-      }
-    }
-
     .site-header p {
       margin: 0 0 18px 0;
       color: var(--accent);
@@ -188,11 +170,52 @@
     }
 
     .top-nav a {
-      color: var(--accent);
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
+      text-decoration: none;
+      animation: sweep-out 0.35s ease forwards;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      animation: sweep-in 0.35s ease forwards;
+      text-decoration: none;
+    }
+
+    @keyframes sweep-in {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: 50% 0;
+      }
+    }
+
+    @keyframes sweep-out {
+      from {
+        background-position: 50% 0;
+      }
+      to {
+        background-position: 0% 0;
+      }
     }
 
     .post-card {

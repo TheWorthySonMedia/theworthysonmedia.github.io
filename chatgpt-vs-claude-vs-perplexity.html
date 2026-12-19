@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare the free plans for ChatGPT, Claude, and Perplexity for daily tasks, writing, editing, file uploads, and web research.">
+  <title>ChatGPT vs. Claude vs. Perplexity: Which Free Plan Is Best for Daily Tasks? | The Worthy Son Media</title>
+  <link rel="icon" type="image/png" href="BLOG%20FAVICON.ico">
+  <meta name="google-site-verification" content="o1iDcNhMMqM2jl124FNvLLviFrKqbgX-usqnvYhrpHY" />
+
+  <!-- PASTE GOOGLE ANALYTICS 4 (GA4) SCRIPT RIGHT BELOW THIS LINE -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon+SC&family=Roboto:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #000000;
+      --card-bg: #1d1d1d;
+      --accent: #00ffff;
+      --link-color: #1ef3f3;
+      --text-main: #cbcbcb;
+      --text-white: #ffffff;
+      --border-subtle: #333333;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a,
+    #google_translate_element a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    a:hover,
+    a:focus-visible,
+    #google_translate_element a:hover,
+    #google_translate_element a:focus-visible {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--card-bg);
+      padding: 28px 20px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-box {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .sidebar-box:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .sidebar-box h3 {
+      margin: 0 0 12px 0;
+      color: var(--text-white);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-box p,
+    .sidebar-box li {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .sidebar-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-box li {
+      margin-bottom: 8px;
+    }
+
+    #google_translate_element {
+      margin-top: 8px;
+    }
+
+    .main-column {
+      flex: 1;
+      padding: 28px 24px 48px;
+      min-width: 0;
+    }
+
+    .site-header {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 8px 0;
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 1.15;
+      color: var(--text-white);
+    }
+
+    .site-header h1 a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--text-white) 0%,
+        var(--text-white) 33.33%,
+        var(--accent) 33.33%,
+        var(--accent) 66.66%,
+        var(--text-white) 66.66%,
+        var(--text-white) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    .site-header h1 a:hover,
+    .site-header h1 a:focus-visible {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    .site-header p {
+      margin: 0 0 12px 0;
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .top-nav a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    @keyframes sweep-in {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: 50% 0;
+      }
+    }
+
+    @keyframes sweep-out {
+      from {
+        background-position: 50% 0;
+      }
+      to {
+        background-position: 0% 0;
+      }
+    }
+
+    .post-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+
+    .post-card h2 {
+      margin: 0 0 8px 0;
+      font-size: 28px;
+      line-height: 1.3;
+      color: var(--text-white);
+    }
+
+    .post-meta {
+      margin: 0 0 22px 0;
+      font-size: 13px;
+      color: var(--accent);
+      padding-bottom: 14px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .post-card h3 {
+      margin: 26px 0 10px 0;
+      font-size: 20px;
+      line-height: 1.35;
+      color: var(--accent);
+    }
+
+    .post-card p {
+      margin: 0 0 14px 0;
+      color: var(--text-main);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 14px 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background-color: rgba(0, 0, 0, 0.35);
+    }
+
+    th,
+    td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+
+    th {
+      color: var(--text-white);
+      background-color: rgba(255, 255, 255, 0.05);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-note {
+      font-size: 13px;
+      color: var(--text-main);
+      margin-bottom: 18px;
+    }
+
+    .best-for {
+      margin: 12px 0 18px 0;
+      padding: 12px 16px;
+      border-left: 3px solid var(--accent);
+      background-color: rgba(0, 0, 0, 0.35);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .best-for p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .quote-note {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-main);
+      background-color: rgba(29, 29, 29, 0.7);
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 800px) {
+      .layout-wrapper {
+        flex-direction: column;
+      }
+
+      .main-column {
+        order: 1;
+        padding: 20px 14px 36px;
+      }
+
+      .sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: none;
+      }
+
+      .site-header h1 {
+        font-size: 32px;
+      }
+
+      .top-nav a {
+        font-size: 18px;
+      }
+
+      .post-card {
+        padding: 20px 18px;
+      }
+
+      .post-card h2 {
+        font-size: 23px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3>About The Worthy Son Media</h3>
+        <p>Practical guides on AI tools, software, tech workflows, and modern productivity.</p>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Categories</h3>
+        <ul>
+          <li>AI Tools</li>
+          <li>Productivity</li>
+          <li>Tech Guides</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Translate this Blog</h3>
+        <div id="google_translate_element"></div>
+        <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            layout: google.translate.TranslateElement.InlineLayout.VERTICAL
+          }, 'google_translate_element');
+        }
+        </script>
+        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="site-header">
+        <h1><a href="index.html">The Worthy Son Media</a></h1>
+        <p>Tech, AI Tools &amp; Everyday Productivity</p>
+        <nav class="top-nav" aria-label="Primary Navigation">
+          <a href="about.html">About Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <article class="post-card">
+          <h2>ChatGPT vs. Claude vs. Perplexity: Which Free Plan Is Best for Daily Tasks?</h2>
+          <p class="post-meta">By Chukwudi C. Ugochukwu &bull; December 19, 2026 &bull; AI Tools</p>
+
+          <p>ChatGPT, Claude, and Perplexity all offer free plans, but each comes with different strengths and limits. ChatGPT is a strong all-around assistant, Claude is well suited to writing and editing, and Perplexity puts web research first.</p>
+          <p>As of December 2026, the best choice depends on how often you use AI, how many files you upload, and whether you spend more time researching or rewriting. Here is how their free plans compare.</p>
+
+          <h3>Free Plans at a Glance</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>ChatGPT</th>
+                  <th>Claude</th>
+                  <th>Perplexity</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Monthly cost</td>
+                  <td>$0</td>
+                  <td>$0</td>
+                  <td>$0</td>
+                </tr>
+                <tr>
+                  <td>Message limit</td>
+                  <td>Unlimited everyday text, subject to safeguards</td>
+                  <td>Usage-based limits</td>
+                  <td>Practically unlimited basic searches</td>
+                </tr>
+                <tr>
+                  <td>File size</td>
+                  <td>512 MB per document</td>
+                  <td>500 MB per chat file</td>
+                  <td>40 MB per file</td>
+                </tr>
+                <tr>
+                  <td>Upload allowance</td>
+                  <td>3 files per day</td>
+                  <td>Usage-based</td>
+                  <td>Limited weekly allowance</td>
+                </tr>
+                <tr>
+                  <td>Web search</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <td>Image generation</td>
+                  <td>Yes, limited</td>
+                  <td>No native image generation</td>
+                  <td>No</td>
+                </tr>
+                <tr>
+                  <td>Best suited to</td>
+                  <td>Everyday tasks</td>
+                  <td>Writing and rewriting</td>
+                  <td>Web research</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Sources: Official plan and help pages, with additional reporting on Perplexity's file limit.</p>
+
+          <h3>ChatGPT Free</h3>
+          <p>ChatGPT offers the broadest mix of everyday tools among the three. You can ask questions, draft emails, rewrite articles, search the web, analyze spreadsheets, and generate images.</p>
+          <p>OpenAI allows unlimited everyday text messages, subject to abuse safeguards. However, file uploads, image generation, and data analysis have separate limits. Free users can upload three files per day. Documents can be up to 512 MB each, while images are limited to 20 MB and spreadsheets to about 50 MB.</p>
+          <p>The biggest drawback is the daily upload cap. If you are comparing several reports or reviewing multiple PDFs, you will hit it quickly.</p>
+          <div class="best-for">
+            <p><strong>Best for:</strong> General productivity, brainstorming, rewriting, and mixed daily tasks.</p>
+          </div>
+
+          <h3>Claude Free</h3>
+          <p>Claude is a strong choice for people who spend much of their day working with words. It is particularly useful for reshaping paragraphs, improving flow, and editing long drafts while keeping the original meaning.</p>
+          <p>Anthropic does not publish a fixed message count. Free usage is limited in five-hour sessions and across the week. Longer conversations, larger files, and more complex tasks can use up the allowance faster.</p>
+          <p>Claude accepts up to 20 files per chat, with a maximum size of 500 MB per file. PDFs can contain up to 1,000 pages, although Claude only analyzes visual elements in PDFs of 100 pages or fewer. Project files have a separate 30 MB limit.</p>
+          <p>Free users also get web search and up to five projects, but Anthropic's dedicated Research feature requires a paid plan.</p>
+          <div class="best-for">
+            <p><strong>Best for:</strong> Article editing, long-form writing, and tone changes.</p>
+          </div>
+
+          <h3>Perplexity Free</h3>
+          <p>Perplexity is the strongest starting point when your main goal is finding information online. Its answers include source links, making it easier to check claims and explore the original material.</p>
+          <p>The free plan offers practically unlimited basic searches, three Pro Searches per day, and one Research query per month. It also includes limited file uploads, but users do not get access to advanced model selection or image generation.</p>
+          <p>Files are limited to 40 MB each, according to published comparisons. Perplexity's official help page lists a 25 MB limit for images. Upload allowances reset on a rolling weekly basis, and the company does not display the remaining allowance in account settings.</p>
+          <p>Perplexity can summarize and rewrite text, but its search-first approach makes it more useful for gathering facts than polishing a finished article.</p>
+          <div class="best-for">
+            <p><strong>Best for:</strong> Fact-checking, finding sources, and researching current topics.</p>
+          </div>
+
+          <h3>Which Free Plan Should You Choose?</h3>
+          <p>For daily use, <strong>ChatGPT is the best all-around pick</strong>. Its mix of writing, search, image creation, and file analysis makes it useful for people who switch between different tasks.</p>
+          <p>Choose <strong>Claude for rewriting</strong> if your main goal is improving articles, newsletters, or long documents. Its main drawback is the variable usage limit, which can interrupt a long editing session.</p>
+          <p>Pick <strong>Perplexity for research</strong> if you regularly need links, current facts, and quick answers backed by sources. Its basic searches are generous, though deeper research is tightly capped.</p>
+          <p>For writers and bloggers, a practical approach is to use Perplexity to find sources, then use ChatGPT or Claude to shape the article. Always open the original sources before publishing, since all three tools can make mistakes.</p>
+          <p>Free plans can change, and usage limits may vary by account or demand. The figures above reflect the published limits available in December 2026.</p>
+        </article>
+
+        <div class="quote-note">
+          <strong>What is man, that thou art mindful of him? Psalm 8:4</strong>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; 2026 The Worthy Son Media. All rights reserved.</p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

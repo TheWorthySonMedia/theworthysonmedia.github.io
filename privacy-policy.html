@@ -39,7 +39,8 @@
       line-height: 1.65;
     }
 
-    a {
+    a,
+    #google_translate_element a {
       display: inline-block;
       background-image: linear-gradient(
         to right,
@@ -61,7 +62,9 @@
     }
 
     a:hover,
-    a:focus-visible {
+    a:focus-visible,
+    #google_translate_element a:hover,
+    #google_translate_element a:focus-visible {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
@@ -220,13 +223,22 @@
     }
 
     .top-nav a.active-page {
-      background-position: 50% 0;
-      animation: active-sweep-out 0.7s ease forwards;
+      background-image: linear-gradient(
+        to right,
+        var(--text-white) 0%,
+        var(--text-white) 33.33%,
+        var(--accent) 33.33%,
+        var(--accent) 66.66%,
+        var(--text-white) 66.66%,
+        var(--text-white) 100%
+      );
+      background-position: 100% 0;
+      animation: sweep-out 0.7s ease forwards;
     }
 
     .top-nav a.active-page:hover,
     .top-nav a.active-page:focus-visible {
-      animation: active-sweep-in 0.7s ease forwards;
+      animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
 
@@ -245,24 +257,6 @@
       }
       to {
         background-position: 0% 0;
-      }
-    }
-
-    @keyframes active-sweep-in {
-      from {
-        background-position: 50% 0;
-      }
-      to {
-        background-position: 100% 0;
-      }
-    }
-
-    @keyframes active-sweep-out {
-      from {
-        background-position: 100% 0;
-      }
-      to {
-        background-position: 50% 0;
       }
     }
 

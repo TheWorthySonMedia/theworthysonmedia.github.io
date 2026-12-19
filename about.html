@@ -40,12 +40,29 @@
     }
 
     a {
-      color: var(--link-color);
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
       text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
     }
 
-    a:hover {
-      color: var(--accent);
+    a:hover,
+    a:focus-visible {
+      animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
 
@@ -370,7 +387,7 @@
 
       <main>
         <article class="post-card">
-          <h2>Welcome to The Worthy Son Media</h2>
+          <h2>About Us</h2>
           <p>At The Worthy Son Media (owned by Chukwudi C. Ugochukwu), our goal is to help creators, bloggers, and site owners navigate the evolving digital landscape. We focus on delivering practical insights into content strategy, search engine optimization, AI writing tools, and efficient workflow management.</p>
 
           <h3>Our Focus</h3>

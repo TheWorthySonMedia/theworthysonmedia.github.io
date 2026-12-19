@@ -202,6 +202,17 @@
       text-decoration: none;
     }
 
+    .top-nav a.active-page {
+      background-position: 50% 0;
+      animation: active-sweep-out 0.7s ease forwards;
+    }
+
+    .top-nav a.active-page:hover,
+    .top-nav a.active-page:focus-visible {
+      animation: active-sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
     @keyframes sweep-in {
       from {
         background-position: 100% 0;
@@ -217,6 +228,24 @@
       }
       to {
         background-position: 0% 0;
+      }
+    }
+
+    @keyframes active-sweep-in {
+      from {
+        background-position: 50% 0;
+      }
+      to {
+        background-position: 100% 0;
+      }
+    }
+
+    @keyframes active-sweep-out {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: 50% 0;
       }
     }
 
@@ -333,7 +362,7 @@
         <h1><a href="index.html">The Worthy Son Media</a></h1>
         <p>Tech, AI Tools &amp; Everyday Productivity</p>
         <nav class="top-nav" aria-label="Primary Navigation">
-          <a href="about.html">About Us</a>
+          <a href="about.html" class="active-page" aria-current="page">About Us</a>
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="contact.html">Contact Us</a>
         </nav>

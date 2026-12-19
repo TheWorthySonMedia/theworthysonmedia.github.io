@@ -9,3 +9,5 @@ Allow: /
 
 User-agent: Claude-User
 Allow: /
+
+Sitemap: https://theworthysonmedia.github.io/sitemap.xml

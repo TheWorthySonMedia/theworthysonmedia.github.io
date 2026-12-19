@@ -1,0 +1,15 @@
+# The Worthy Son Media
+
+> Practical guides on AI tools, software, tech workflows, and modern productivity for creators, bloggers, students, and site owners.
+
+Founded and owned by Chukwudi C. Ugochukwu (chukwudiugo2026@gmail.com).
+
+## Pages
+- [Home](https://theworthysonmedia.github.io/): Main blog feed featuring tech, AI tools, and productivity guides.
+- [About Us](https://theworthysonmedia.github.io/about.html): Overview of The Worthy Son Media and its focus on content strategy, SEO, AI writing tools, and workflow management.
+- [Privacy Policy](https://theworthysonmedia.github.io/privacy-policy.html): Privacy policy covering log files, cookies, third-party advertising, and COPPA compliance.
+- [Contact Us](https://theworthysonmedia.github.io/contact.html): Contact information and email for questions, feedback, and business inquiries.
+
+## Articles
+- [ChatGPT vs. Claude vs. Perplexity: Which Free Plan Is Best for Daily Tasks?](https://theworthysonmedia.github.io/chatgpt-vs-claude-vs-perplexity.html): A December 2026 comparison of free plans, message limits, file upload caps, web search, and ideal use cases across ChatGPT, Claude, and Perplexity.
+- [5 Free AI Tools That Actually Save Time on Daily Work](https://theworthysonmedia.github.io/5-free-ai-tools.html): A practical guide to using ChatGPT, Google Gemini, Perplexity, NotebookLM, and Grammarly together on free plans to speed up daily work.

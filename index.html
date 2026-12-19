@@ -46,7 +46,7 @@
 
     a:hover {
       color: var(--accent);
-      text-decoration: underline;
+      text-decoration: none;
     }
 
     .layout-wrapper {
@@ -187,7 +187,7 @@
       background-clip: text;
       color: transparent;
       -webkit-text-fill-color: transparent;
-      font-size: 30px;
+      font-size: 25px;
       line-height: 1.2;
       font-weight: 700;
       text-transform: uppercase;
@@ -235,11 +235,30 @@
     }
 
     .post-card h2 a {
-      color: var(--text-white);
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--text-white) 0%,
+        var(--text-white) 33.33%,
+        var(--accent) 33.33%,
+        var(--accent) 66.66%,
+        var(--text-white) 66.66%,
+        var(--text-white) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      animation: sweep-out 0.35s ease forwards;
     }
 
-    .post-card h2 a:hover {
-      color: var(--accent);
+    .post-card h2 a:hover,
+    .post-card h2 a:focus-visible {
+      animation: sweep-in 0.35s ease forwards;
+      text-decoration: none;
     }
 
     .post-card p {
@@ -249,10 +268,32 @@
 
     .read-more {
       display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
       font-size: 13px;
       font-weight: 700;
       text-transform: uppercase;
-      color: var(--accent);
+      text-decoration: none;
+      animation: sweep-out 0.35s ease forwards;
+    }
+
+    .read-more:hover,
+    .read-more:focus-visible {
+      animation: sweep-in 0.35s ease forwards;
+      text-decoration: none;
     }
 
     .quote-note {
@@ -315,9 +356,9 @@
       <div class="sidebar-box">
         <h3>Categories</h3>
         <ul>
-          <li><a href="index.html">AI Tools</a></li>
-          <li><a href="index.html">Productivity</a></li>
-          <li><a href="index.html">Tech Guides</a></li>
+          <li>AI Tools</li>
+          <li>Productivity</li>
+          <li>Tech Guides</li>
         </ul>
       </div>
 

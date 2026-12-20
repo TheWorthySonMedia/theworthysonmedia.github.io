@@ -30,7 +30,7 @@
       --sidebar-width: 280px;
     }
 
-    * {
+- {
       box-sizing: border-box;
     }
 
@@ -118,6 +118,36 @@
 
     .sidebar-box li {
       margin-bottom: 8px;
+    }
+
+    .sidebar-search,
+    .archive-select {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 9px 10px;
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+    }
+
+    .sidebar-search:focus,
+    .archive-select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .sidebar-search::placeholder {
+      color: #888888;
+    }
+
+    .search-status {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 16px;
     }
 
     #google_translate_element {
@@ -370,6 +400,18 @@
   <div class="layout-wrapper">
     <aside class="sidebar">
       <div class="sidebar-box">
+        <h3>Search this Blog</h3>
+        <input
+          type="search"
+          id="blog-search"
+          class="sidebar-search"
+          placeholder="Search posts..."
+          aria-label="Search blog posts"
+        />
+        <p id="search-status" class="search-status"></p>
+      </div>
+
+      <div class="sidebar-box">
         <h3>About The Worthy Son Media</h3>
         <p>Practical guides on AI tools, software, tech workflows, and modern productivity.</p>
       </div>
@@ -395,6 +437,22 @@
         }
         </script>
         <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Archive</h3>
+        <select
+          id="archive-select"
+          class="archive-select"
+          aria-label="Browse post archive"
+        >
+          <option value="">Select an article...</option>
+          <option value="earbud-live-translation.html">How to Set Up Real-Time Translation With Earbuds</option>
+          <option value="free-ai-tools-for-reading-and-summarizing-long-pdfs.html">5 Free AI Tools for Reading and Summarizing Long PDFs</option>
+          <option value="beyond-chatbots-how-ai-agents-get-work-done.html">Beyond Chatbots: How AI Agents Get Work Done</option>
+          <option value="chatgpt-vs-claude-vs-perplexity.html">ChatGPT vs. Claude vs. Perplexity: Which Free Plan Is Best for Daily Tasks?</option>
+          <option value="5-free-ai-tools.html">5 Free AI Tools That Actually Save Time on Daily Work</option>
+        </select>
       </div>
     </aside>
 
@@ -455,5 +513,43 @@
       </footer>
     </div>
   </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('blog-search');
+      const searchStatus = document.getElementById('search-status');
+      const archiveSelect = document.getElementById('archive-select');
+      const postCards = Array.from(document.querySelectorAll('main .post-card'));
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const query = searchInput.value.trim().toLowerCase();
+          let visibleCount = 0;
+
+          postCards.forEach(function (card) {
+            const text = card.textContent.toLowerCase();
+            const match = query === '' || text.includes(query);
+            card.style.display = match ? '' : 'none';
+            if (match) visibleCount++;
+          });
+
+          if (query === '') {
+            searchStatus.textContent = '';
+          } else {
+            searchStatus.textContent =
+              visibleCount === 1 ? '1 post found.' : visibleCount + ' posts found.';
+          }
+        });
+      }
+
+      if (archiveSelect) {
+        archiveSelect.addEventListener('change', function () {
+          if (archiveSelect.value) {
+            window.location.href = archiveSelect.value;
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

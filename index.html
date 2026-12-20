@@ -521,25 +521,43 @@
       const archiveSelect = document.getElementById('archive-select');
       const postCards = Array.from(document.querySelectorAll('main .post-card'));
 
-      if (searchInput) {
-        searchInput.addEventListener('input', function () {
-          const query = searchInput.value.trim().toLowerCase();
-          let visibleCount = 0;
+      function filterPosts() {
+        if (!searchInput || !searchStatus) return;
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
 
-          postCards.forEach(function (card) {
-            const text = card.textContent.toLowerCase();
-            const match = query === '' || text.includes(query);
-            card.style.display = match ? '' : 'none';
-            if (match) visibleCount++;
-          });
-
-          if (query === '') {
-            searchStatus.textContent = '';
-          } else {
-            searchStatus.textContent =
-              visibleCount === 1 ? '1 post found.' : visibleCount + ' posts found.';
-          }
+        postCards.forEach(function (card) {
+          const text = card.textContent.toLowerCase();
+          const match = query === '' || text.includes(query);
+          card.style.display = match ? '' : 'none';
+          if (match) visibleCount++;
         });
+
+        if (query === '') {
+          searchStatus.textContent = '';
+        } else {
+          searchStatus.textContent =
+            visibleCount === 1 ? '1 post found.' : visibleCount + ' posts found.';
+        }
+      }
+
+      function resetSidebarControls() {
+        if (searchInput) {
+          searchInput.value = '';
+        }
+        if (searchStatus) {
+          searchStatus.textContent = '';
+        }
+        postCards.forEach(function (card) {
+          card.style.display = '';
+        });
+        if (archiveSelect) {
+          archiveSelect.value = '';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', filterPosts);
       }
 
       if (archiveSelect) {
@@ -549,6 +567,12 @@
           }
         });
       }
+
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) {
+          resetSidebarControls();
+        }
+      });
     })();
   </script>
 </body>

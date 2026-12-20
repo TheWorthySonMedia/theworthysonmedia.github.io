@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WWB3HBTZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare five free AI tools for reading and summarizing long PDFs, including Gemini Notebook (NotebookLM), Sharly AI, ChatPDF, Scholarcy, and ChatGPT.">
+  <title>5 Free AI Tools for Reading and Summarizing Long PDFs | The Worthy Son Media</title>
+  <link rel="icon" type="image/png" href="BLOG%20FAVICON.ico">
+  <meta name="google-site-verification" content="o1iDcNhMMqM2jl124FNvLLviFrKqbgX-usqnvYhrpHY" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+French+Canon+SC&family=Roboto:ital,wght@0,300;0,400;0,700;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #000000;
+      --card-bg: #1d1d1d;
+      --accent: #00ffff;
+      --link-color: #1ef3f3;
+      --text-main: #cbcbcb;
+      --text-white: #ffffff;
+      --border-subtle: #333333;
+      --sidebar-width: 280px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    a,
+    #google_translate_element a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    a:hover,
+    a:focus-visible,
+    a:active,
+    #google_translate_element a:hover,
+    #google_translate_element a:focus-visible,
+    #google_translate_element a:active {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    .layout-wrapper {
+      display: flex;
+      min-height: 100vh;
+      max-width: 1220px;
+      margin: 0 auto;
+    }
+
+    .sidebar {
+      width: var(--sidebar-width);
+      flex-shrink: 0;
+      background-color: var(--card-bg);
+      padding: 28px 20px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .sidebar-box {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .sidebar-box:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .sidebar-box h3 {
+      margin: 0 0 12px 0;
+      color: var(--text-white);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-box p,
+    .sidebar-box li {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .sidebar-box ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar-box li {
+      margin-bottom: 8px;
+    }
+
+    #google_translate_element {
+      margin-top: 8px;
+    }
+
+    .main-column {
+      flex: 1;
+      padding: 28px 24px 48px;
+      min-width: 0;
+    }
+
+    .site-header {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .site-header h1 {
+      margin: 0 0 8px 0;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 50px;
+      line-height: 1.15;
+      color: var(--text-white);
+    }
+
+    .site-header h1 a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--text-white) 0%,
+        var(--text-white) 33.33%,
+        var(--accent) 33.33%,
+        var(--accent) 66.66%,
+        var(--text-white) 66.66%,
+        var(--text-white) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    .site-header h1 a:hover,
+    .site-header h1 a:focus-visible,
+    .site-header h1 a:active {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    .site-header p {
+      margin: 0 0 12px 0;
+      color: var(--accent);
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.2);
+    }
+
+    .top-nav a {
+      display: inline-block;
+      background-image: linear-gradient(
+        to right,
+        var(--accent) 0%,
+        var(--accent) 33.33%,
+        var(--text-white) 33.33%,
+        var(--text-white) 66.66%,
+        var(--accent) 66.66%,
+        var(--accent) 100%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      font-size: 20px;
+      line-height: 1.2;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    .top-nav a:hover,
+    .top-nav a:focus-visible,
+    .top-nav a:active {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    .top-nav a.active-page {
+      background-image: linear-gradient(
+        to right,
+        var(--text-white) 0%,
+        var(--text-white) 33.33%,
+        var(--accent) 33.33%,
+        var(--accent) 66.66%,
+        var(--text-white) 66.66%,
+        var(--text-white) 100%
+      );
+      background-position: 100% 0;
+      animation: sweep-out 0.7s ease forwards;
+    }
+
+    .top-nav a.active-page:hover,
+    .top-nav a.active-page:focus-visible,
+    .top-nav a.active-page:active {
+      animation: sweep-in 0.7s ease forwards;
+      text-decoration: none;
+    }
+
+    @keyframes sweep-in {
+      from {
+        background-position: 100% 0;
+      }
+      to {
+        background-position: 50% 0;
+      }
+    }
+
+    @keyframes sweep-out {
+      from {
+        background-position: 50% 0;
+      }
+      to {
+        background-position: 0% 0;
+      }
+    }
+
+    .post-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+    }
+
+    .post-card h2 {
+      margin: 0 0 14px 0;
+      font-size: 26px;
+      line-height: 1.3;
+      color: var(--text-white);
+    }
+
+    .post-card h3 {
+      margin: 24px 0 10px 0;
+      font-size: 20px;
+      line-height: 1.3;
+      color: var(--accent);
+    }
+
+    .post-card p {
+      margin: 0 0 14px 0;
+      color: var(--text-main);
+    }
+
+    .post-card ul {
+      margin: 0 0 16px 0;
+      padding-left: 22px;
+      color: var(--text-main);
+    }
+
+    .post-card li {
+      margin-bottom: 6px;
+    }
+
+    .prompt-box {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--accent);
+      background-color: var(--bg-main);
+      border-radius: 4px;
+      color: var(--text-white);
+      font-style: italic;
+    }
+
+    .quote-note {
+      margin-top: 28px;
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-main);
+      background-color: rgba(29, 29, 29, 0.7);
+    }
+
+    .site-footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 800px) {
+      .layout-wrapper {
+        flex-direction: column;
+      }
+
+      .main-column {
+        order: 1;
+        padding: 20px 14px 36px;
+      }
+
+      .sidebar {
+        order: 2;
+        width: 100%;
+        border-right: none;
+        border-top: 1px solid var(--border-subtle);
+        border-bottom: none;
+      }
+
+      .site-header h1 {
+        font-size: 32px;
+      }
+
+      .top-nav a {
+        font-size: 18px;
+      }
+
+      .post-card {
+        padding: 20px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3>About The Worthy Son Media</h3>
+        <p>Practical guides on AI tools, software, tech workflows, and modern productivity.</p>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Categories</h3>
+        <ul>
+          <li>AI Tools</li>
+          <li>Productivity</li>
+          <li>Tech Guides</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-box">
+        <h3>Translate this Blog</h3>
+        <div id="google_translate_element"></div>
+        <script type="text/javascript">
+        function googleTranslateElementInit() {
+          new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            layout: google.translate.TranslateElement.InlineLayout.VERTICAL
+          }, 'google_translate_element');
+        }
+        </script>
+        <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="site-header">
+        <h1><a href="index.html">The Worthy Son Media</a></h1>
+        <p>Tech, AI Tools &amp; Everyday Productivity</p>
+        <nav class="top-nav" aria-label="Primary Navigation">
+          <a href="about.html">About Us</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="contact.html">Contact Us</a>
+        </nav>
+      </header>
+
+      <main>
+        <article class="post-card">
+          <h2>5 Free AI Tools for Reading and Summarizing Long PDFs</h2>
+          <p>Reading a 200-page research paper, textbook, or business report can take hours. Sometimes, all you want is to understand the main points without reading every page.</p>
+          <p>AI-powered PDF tools can help you save time, explain difficult topics, and find specific information. Many of these tools offer free plans, making them useful for students, writers, researchers, and everyday readers.</p>
+          <p>Here are five free AI tools worth trying.</p>
+
+          <h3>1. Gemini Notebook (NotebookLM)</h3>
+          <p>Developed by Google, Gemini Notebook, formerly known as NotebookLM, is a powerful tool for reading and studying long documents. You can upload PDFs, ask questions, and get answers based on your uploaded sources.</p>
+          <p>It also creates audio overviews, study guides, and summaries. This makes it especially useful for people who prefer listening to information.</p>
+          <ul>
+            <li>Summarizes long PDFs.</li>
+            <li>Answers questions with source citations.</li>
+            <li>Creates audio overviews and study materials.</li>
+            <li>Supports multiple documents in one notebook.</li>
+          </ul>
+          <p><strong>Free plan:</strong> Up to 50 sources per notebook, with each uploaded file supporting up to 200 MB or 500,000 words.</p>
+          <p><strong>Best for:</strong> Students, writers, and researchers working with multiple documents.</p>
+          <p><strong>Website:</strong> <a href="https://notebooklm.google.com/" target="_blank" rel="noopener noreferrer">Gemini Notebook</a></p>
+
+          <h3>2. Sharly AI</h3>
+          <p>Sharly AI helps users read, summarize, and compare documents. You can upload a PDF and ask questions about its content instead of searching through every page yourself.</p>
+          <p>It also supports other document formats, making it useful when you're working with different types of files.</p>
+          <ul>
+            <li>Generates document summaries.</li>
+            <li>Answers questions about uploaded files.</li>
+            <li>Supports PDF, Word, and other document formats.</li>
+            <li>Helps compare information across documents.</li>
+          </ul>
+          <p><strong>Free plan:</strong> Sharly offers a free individual plan with limited document uploads and AI messages. Its pricing page lists five documents per day.</p>
+          <p><strong>Best for:</strong> Researchers, bloggers, and professionals who work with different document types.</p>
+          <p><strong>Website:</strong> <a href="https://sharly.ai/" target="_blank" rel="noopener noreferrer">Sharly AI</a></p>
+
+          <h3>3. ChatPDF</h3>
+          <p>ChatPDF is a simple tool designed for reading and understanding PDF files. Just upload your document and start asking questions.</p>
+          <p>One of its most useful features is the ability to link answers back to the original document. You can click a reference to check where the information came from.</p>
+          <ul>
+            <li>Summarizes entire PDFs.</li>
+            <li>Answers questions about specific sections.</li>
+            <li>Provides references to original pages.</li>
+            <li>Supports scanned PDFs and multiple languages.</li>
+          </ul>
+          <p><strong>Free plan:</strong> You can analyze two documents per day without creating an account.</p>
+          <p><strong>Best for:</strong> Quick summaries and finding information in individual PDFs.</p>
+          <p><strong>Website:</strong> <a href="https://www.chatpdf.com/" target="_blank" rel="noopener noreferrer">ChatPDF</a></p>
+
+          <h3>4. Scholarcy</h3>
+          <p>Scholarcy is built mainly for academic reading. It turns research papers, articles, and book chapters into shorter summaries that are easier to understand.</p>
+          <p>It can also create flashcards, which are helpful when you're studying for an exam or reviewing research material.</p>
+          <ul>
+            <li>Summarizes academic papers.</li>
+            <li>Highlights key findings.</li>
+            <li>Creates study flashcards.</li>
+            <li>Helps organize research information.</li>
+          </ul>
+          <p><strong>Free plan:</strong> Users can generate summaries on the free plan with a daily summary cap (listed as up to 1 summary per day on Scholarcy's pricing FAQ for the free Article Summarizer, with a 10-summary free trial limit). Scanned PDFs may require text recognition before uploading.</p>
+          <p><strong>Best for:</strong> Academic researchers, college students, and people reviewing scholarly articles.</p>
+          <p><strong>Website:</strong> <a href="https://www.scholarcy.com/" target="_blank" rel="noopener noreferrer">Scholarcy</a></p>
+
+          <h3>5. ChatGPT</h3>
+          <p>ChatGPT can also help you read and summarize PDFs. You can upload a document and ask for a short summary, a detailed breakdown, or an explanation of difficult sections.</p>
+          <p>You can even request a summary in simple English or turn the main points into study notes.</p>
+          <ul>
+            <li>Summarizes uploaded PDF files.</li>
+            <li>Explains difficult terms and ideas.</li>
+            <li>Creates outlines, notes, and practice questions.</li>
+            <li>Answers follow-up questions about the document.</li>
+          </ul>
+          <p><strong>Free plan:</strong> ChatGPT offers file uploads and document summaries with usage limits (up to 3 file uploads per day on the Free plan, up to 512 MB and 2 million tokens per document file).</p>
+          <p><strong>Best for:</strong> Readers who want summaries along with explanations and writing help.</p>
+          <p><strong>Website:</strong> <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a></p>
+
+          <h3>How to get better PDF summaries</h3>
+          <p>Whichever tool you choose, give it clear instructions. Instead of simply asking it to summarize a PDF, try a prompt like this:</p>
+          <div class="prompt-box">
+            "Summarize this document in 500 words using simple English. Include the main points, key findings, and page references."
+          </div>
+          <p>You can also ask the tool to summarize each chapter separately. This can help you avoid missing details in longer documents.</p>
+          <p>Always check the original document before using important facts, quotes, or numbers. AI can make mistakes, and you should avoid uploading private or confidential files without checking the service's privacy policy.</p>
+          <p>These five tools offer useful ways to save reading time without paying for a subscription. Free plans have limits, and those limits can change, so check each tool's website before uploading a large document.</p>
+        </article>
+
+        <div class="quote-note">
+          <strong>What is man, that thou art mindful of him? Psalm 8:4</strong>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <p>&copy; The Worthy Son Media. All content and guides are original work. Unauthorized copying or republication is prohibited. Contact: <a href="mailto:chukwudiugo2026@gmail.com">chukwudiugo2026@gmail.com</a></p>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

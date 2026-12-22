@@ -30,10 +30,6 @@
       --sidebar-width: 280px;
     }
 
-- {
-      box-sizing: border-box;
-    }
-
     body {
       margin: 0;
       background-color: var(--bg-main);
@@ -43,7 +39,8 @@
       line-height: 1.65;
     }
 
-    a {
+    a,
+    #google_translate_element a {
       display: inline-block;
       background-image: linear-gradient(
         to right,
@@ -65,7 +62,11 @@
     }
 
     a:hover,
-    a:focus-visible {
+    a:focus-visible,
+    a:active,
+    #google_translate_element a:hover,
+    #google_translate_element a:focus-visible,
+    #google_translate_element a:active {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
@@ -156,22 +157,30 @@
 
     .main-column {
       flex: 1;
-      padding: 28px 24px 48px;
+      padding: 0 24px 48px;
       min-width: 0;
     }
 
     .site-header {
+      box-sizing: border-box;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      overflow: hidden;
       background-color: var(--card-bg);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 24px 20px;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 20px 20px 18px;
       text-align: center;
       margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
     }
 
     .site-header h1 {
-      margin: 0 0 8px 0;
+      margin: 0 0 6px 0;
       font-weight: 700;
+      font-style: normal;
       font-size: 50px;
       line-height: 1.15;
       color: var(--text-white);
@@ -199,13 +208,14 @@
     }
 
     .site-header h1 a:hover,
-    .site-header h1 a:focus-visible {
+    .site-header h1 a:focus-visible,
+    .site-header h1 a:active {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
 
     .site-header p {
-      margin: 0 0 12px 0;
+      margin: 0 0 10px 0;
       color: var(--accent);
       font-size: 20px;
       line-height: 1.3;
@@ -248,9 +258,28 @@
     }
 
     .top-nav a:hover,
-    .top-nav a:focus-visible {
+    .top-nav a:focus-visible,
+    .top-nav a:active {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
+    }
+
+    .scroll-progress-track {
+      box-sizing: border-box;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .scroll-progress-bar {
+      box-sizing: border-box;
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: background-color 0.2s ease;
     }
 
     @keyframes sweep-in {
@@ -307,7 +336,8 @@
     }
 
     .post-card h2 a:hover,
-    .post-card h2 a:focus-visible {
+    .post-card h2 a:focus-visible,
+    .post-card h2 a:active {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
@@ -342,7 +372,8 @@
     }
 
     .read-more:hover,
-    .read-more:focus-visible {
+    .read-more:focus-visible,
+    .read-more:active {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
     }
@@ -371,7 +402,7 @@
 
       .main-column {
         order: 1;
-        padding: 20px 14px 36px;
+        padding: 0 14px 36px;
       }
 
       .sidebar {
@@ -382,12 +413,28 @@
         border-bottom: none;
       }
 
+      .site-header {
+        padding: 14px 12px 14px;
+        margin-bottom: 18px;
+      }
+
       .site-header h1 {
-        font-size: 32px;
+        font-size: 30px;
+        margin-bottom: 4px;
+      }
+
+      .site-header p {
+        font-size: 15px;
+        margin-bottom: 8px;
+      }
+
+      .top-nav {
+        gap: 10px;
+        padding-top: 8px;
       }
 
       .top-nav a {
-        font-size: 18px;
+        font-size: 15px;
       }
 
       .post-card {
@@ -467,6 +514,9 @@
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="contact.html">Contact Us</a>
         </nav>
+        <div class="scroll-progress-track" aria-hidden="true">
+          <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+        </div>
       </header>
 
       <main>
@@ -476,28 +526,28 @@
   <p>Cut down on constant alerts and mental strain without missing urgent calls or important messages using tiered alerts, scheduled check-ins, and weekly reviews.</p>
   <a href="tame-notification-fatigue.html" class="read-more">KEEP READING</a>
 </article>
-        
+
         <article class="post-card">
   <h2><a href="time-blocking-vs-task-batching.html">Time Blocking vs. Task Batching: Which System Fits Your Workday?</a></h2>
   <p class="post-meta">Productivity &bull; Chukwudi C. Ugochukwu</p>
   <p>Compare time blocking and task batching to see how each system organizes your workday, reduces task switching, and helps you balance deep focus with routine tasks.</p>
   <a href="time-blocking-vs-task-batching.html" class="read-more">KEEP READING</a>
 </article>
-        
+
         <article class="post-card">
   <h2><a href="earbud-live-translation.html">How to Set Up Real-Time Translation With Earbuds</a></h2>
   <p class="post-meta">Tech Guides &bull; Chukwudi C. Ugochukwu</p>
   <p>Learn how to set up real-time translation with wireless earbuds on iPhone and Android, plus tips for clearer live conversations.</p>
   <a href="earbud-live-translation.html" class="read-more">KEEP READING</a>
 </article>
-        
+
         <article class="post-card">
   <h2><a href="free-ai-tools-for-reading-and-summarizing-long-pdfs.html">5 Free AI Tools for Reading and Summarizing Long PDFs</a></h2>
   <p class="post-meta">AI Tools &bull; Chukwudi C. Ugochukwu</p>
   <p>Explore five free AI tools, including Gemini Notebook (NotebookLM), Sharly AI, ChatPDF, Scholarcy, and ChatGPT, for summarizing long PDFs and finding key takeaways faster.</p>
   <a href="free-ai-tools-for-reading-and-summarizing-long-pdfs.html" class="read-more">KEEP READING</a>
 </article>
-        
+
        <article class="post-card">
   <h2><a href="beyond-chatbots-how-ai-agents-get-work-done.html">Beyond Chatbots: How AI Agents Get Work Done</a></h2>
   <p class="post-meta">AI Tools &bull; Chukwudi C. Ugochukwu</p>
@@ -511,7 +561,7 @@
   <p>A side-by-side look at the free plans for ChatGPT, Claude, and Perplexity, covering file limits, research, writing, and daily workflows.</p>
   <a href="chatgpt-vs-claude-vs-perplexity-free.html" class="read-more">KEEP READING</a>
 </article>
-        
+
         <article class="post-card">
           <h2><a href="5-free-ai-tools.html">5 Free AI Tools That Actually Save Time on Daily Work</a></h2>
            <p class="post-meta">AI Tools &bull; Chukwudi C. Ugochukwu</p>
@@ -536,6 +586,7 @@
       const searchStatus = document.getElementById('search-status');
       const archiveSelect = document.getElementById('archive-select');
       const postCards = Array.from(document.querySelectorAll('main .post-card'));
+      const progressBar = document.getElementById('scroll-progress-bar');
 
       function filterPosts() {
         if (!searchInput || !searchStatus) return;
@@ -572,8 +623,27 @@
         }
       }
 
+      function updateScrollProgress() {
+        if (!progressBar) return;
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        const currentScroll = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const ratio = maxScroll > 0 ? Math.min(1, currentScroll / maxScroll) : 0;
+        const percent = (ratio * 100).toFixed(2);
+
+        progressBar.style.width = percent + '%';
+        if (ratio >= 0.995) {
+          progressBar.style.backgroundColor = '#ffffff';
+        } else {
+          progressBar.style.backgroundColor = '#00ffff';
+        }
+      }
+
       if (searchInput) {
-        searchInput.addEventListener('input', filterPosts);
+        searchInput.addEventListener('input', function () {
+          filterPosts();
+          updateScrollProgress();
+        });
       }
 
       if (archiveSelect) {
@@ -584,11 +654,17 @@
         });
       }
 
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
+
       window.addEventListener('pageshow', function (event) {
         if (event.persisted) {
           resetSidebarControls();
         }
+        updateScrollProgress();
       });
+
+      updateScrollProgress();
     })();
   </script>
 </body>

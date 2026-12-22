@@ -80,6 +80,7 @@
       min-height: 100vh;
       max-width: 1220px;
       margin: 0 auto;
+      overflow: visible;
     }
 
     .sidebar {
@@ -125,23 +126,59 @@
       margin-bottom: 8px;
     }
 
+    .sidebar-search {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 9px 10px;
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+    }
+
+    .sidebar-search:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .sidebar-search::placeholder {
+      color: #888888;
+    }
+
+    .search-status {
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      color: var(--accent);
+      min-height: 16px;
+    }
+
     #google_translate_element {
       margin-top: 8px;
     }
 
     .main-column {
       flex: 1;
-      padding: 28px 24px 48px;
+      padding: 0 24px 48px;
       min-width: 0;
+      overflow: visible;
     }
 
     .site-header {
+      box-sizing: border-box;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      overflow: hidden;
       background-color: var(--card-bg);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 24px 20px;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 20px 20px 18px;
       text-align: center;
       margin-bottom: 24px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.75);
     }
 
     .site-header h1 {
@@ -229,6 +266,24 @@
     .top-nav a:active {
       animation: sweep-in 0.7s ease forwards;
       text-decoration: none;
+    }
+
+    .scroll-progress-track {
+      box-sizing: border-box;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 4px;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .scroll-progress-bar {
+      box-sizing: border-box;
+      height: 100%;
+      width: 0%;
+      background-color: var(--accent);
+      transition: background-color 0.2s ease;
     }
 
     @keyframes sweep-in {
@@ -322,19 +377,31 @@
     @media (max-width: 800px) {
       .layout-wrapper {
         flex-direction: column;
+        overflow: visible;
       }
 
       .main-column {
         order: 1;
-        padding: 20px 14px 36px;
+        padding: 0 14px 36px;
+        overflow: visible;
       }
 
       .sidebar {
         order: 2;
         width: 100%;
+        box-sizing: border-box;
         border-right: none;
         border-top: 1px solid var(--border-subtle);
         border-bottom: none;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        align-self: stretch;
+        z-index: 50;
+        padding: 14px 12px 14px;
+        margin-bottom: 18px;
       }
 
       .site-header h1 {
@@ -358,6 +425,18 @@
 <body>
   <div class="layout-wrapper">
     <aside class="sidebar">
+      <div class="sidebar-box">
+        <h3>Search this Blog</h3>
+        <input
+          type="search"
+          id="blog-search"
+          class="sidebar-search"
+          placeholder="Search posts..."
+          aria-label="Search blog posts"
+        />
+        <p id="search-status" class="search-status"></p>
+      </div>
+
       <div class="sidebar-box">
         <h3>About The Worthy Son Media</h3>
         <p>Practical guides on AI tools, software, tech workflows, and modern productivity.</p>
@@ -396,6 +475,9 @@
           <a href="privacy-policy.html">Privacy Policy</a>
           <a href="contact.html">Contact Us</a>
         </nav>
+        <div class="scroll-progress-track" aria-hidden="true">
+          <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
+        </div>
       </header>
 
       <main>
@@ -490,5 +572,57 @@
       </footer>
     </div>
   </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('blog-search');
+      const searchStatus = document.getElementById('search-status');
+      const progressBar = document.getElementById('scroll-progress-bar');
+
+      function updateScrollProgress() {
+        if (!progressBar) return;
+        const doc = document.documentElement;
+        const maxScroll = doc.scrollHeight - window.innerHeight;
+        const currentScroll = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const ratio = maxScroll > 0 ? Math.min(1, currentScroll / maxScroll) : 0;
+        const percent = (ratio * 100).toFixed(2);
+
+        progressBar.style.width = percent + '%';
+        if (ratio >= 0.995) {
+          progressBar.style.backgroundColor = '#ffffff';
+        } else {
+          progressBar.style.backgroundColor = '#00ffff';
+        }
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          if (!searchStatus) return;
+          const query = searchInput.value.trim();
+          searchStatus.textContent = query
+            ? 'Press Enter to search on home page.'
+            : '';
+        });
+
+        searchInput.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            const query = searchInput.value.trim();
+            if (query) {
+              window.location.href = 'index.html?search=' + encodeURIComponent(query);
+            } else {
+              window.location.href = 'index.html';
+            }
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', updateScrollProgress, { passive: true });
+      window.addEventListener('pageshow', updateScrollProgress);
+
+      updateScrollProgress();
+    })();
+  </script>
 </body>
 </html>

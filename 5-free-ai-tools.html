@@ -30,7 +30,7 @@
       --sidebar-width: 280px;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -400,12 +400,14 @@
       }
 
       .site-header {
-        position: sticky;
+        position: fixed;
         top: 0;
-        align-self: stretch;
+        left: 0;
+        right: 0;
         z-index: 50;
+        border-radius: 0;
         padding: 14px 12px 14px;
-        margin-bottom: 18px;
+        margin-bottom: 0;
       }
 
       .site-header h1 {
@@ -585,6 +587,18 @@
       const searchInput = document.getElementById('blog-search');
       const searchStatus = document.getElementById('search-status');
       const progressBar = document.getElementById('scroll-progress-bar');
+      const siteHeader = document.querySelector('.site-header');
+      const mainColumn = document.querySelector('.main-column');
+
+      function syncMobileHeaderOffset() {
+        if (!siteHeader || !mainColumn) return;
+        if (window.innerWidth <= 800) {
+          const headerHeight = siteHeader.getBoundingClientRect().height;
+          mainColumn.style.paddingTop = (headerHeight + 18) + 'px';
+        } else {
+          mainColumn.style.paddingTop = '0px';
+        }
+      }
 
       function updateScrollProgress() {
         if (!progressBar) return;
@@ -625,9 +639,16 @@
       }
 
       window.addEventListener('scroll', updateScrollProgress, { passive: true });
-      window.addEventListener('resize', updateScrollProgress, { passive: true });
-      window.addEventListener('pageshow', updateScrollProgress);
+      window.addEventListener('resize', function () {
+        syncMobileHeaderOffset();
+        updateScrollProgress();
+      }, { passive: true });
+      window.addEventListener('pageshow', function () {
+        syncMobileHeaderOffset();
+        updateScrollProgress();
+      });
 
+      syncMobileHeaderOffset();
       updateScrollProgress();
     })();
   </script>

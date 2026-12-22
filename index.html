@@ -419,12 +419,14 @@
       }
 
       .site-header {
-        position: sticky;
+        position: fixed;
         top: 0;
-        align-self: stretch;
+        left: 0;
+        right: 0;
         z-index: 50;
+        border-radius: 0;
         padding: 14px 12px 14px;
-        margin-bottom: 18px;
+        margin-bottom: 0;
       }
 
       .site-header h1 {
@@ -596,6 +598,18 @@
       const archiveSelect = document.getElementById('archive-select');
       const postCards = Array.from(document.querySelectorAll('main .post-card'));
       const progressBar = document.getElementById('scroll-progress-bar');
+      const siteHeader = document.querySelector('.site-header');
+      const mainColumn = document.querySelector('.main-column');
+
+      function syncMobileHeaderOffset() {
+        if (!siteHeader || !mainColumn) return;
+        if (window.innerWidth <= 800) {
+          const headerHeight = siteHeader.getBoundingClientRect().height;
+          mainColumn.style.paddingTop = (headerHeight + 18) + 'px';
+        } else {
+          mainColumn.style.paddingTop = '0px';
+        }
+      }
 
       function filterPosts() {
         if (!searchInput || !searchStatus) return;
@@ -664,15 +678,20 @@
       }
 
       window.addEventListener('scroll', updateScrollProgress, { passive: true });
-      window.addEventListener('resize', updateScrollProgress, { passive: true });
+      window.addEventListener('resize', function () {
+        syncMobileHeaderOffset();
+        updateScrollProgress();
+      }, { passive: true });
 
       window.addEventListener('pageshow', function (event) {
         if (event.persisted) {
           resetSidebarControls();
         }
+        syncMobileHeaderOffset();
         updateScrollProgress();
       });
 
+      syncMobileHeaderOffset();
       updateScrollProgress();
     })();
   </script>

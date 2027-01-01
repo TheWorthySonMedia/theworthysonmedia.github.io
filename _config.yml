@@ -1,4 +1,4 @@
 url: "https://theworthysonmedia.github.io"
 plugins:
   - jekyll-sitemap
-  - jekyll-feed
+  - jekyll-seo-tag

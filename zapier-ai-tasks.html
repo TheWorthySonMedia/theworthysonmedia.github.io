@@ -364,6 +364,15 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
       margin-bottom: 6px;
     }
 
+    .article-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 18px 0 20px 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+
     .quote-note {
       margin-top: 28px;
       padding: 14px 18px;
@@ -482,6 +491,8 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
 
           <p>The example uses a fictional editorial request. The steps are based on the available app actions, but I have not run this workflow in a live account. The test cases below show what to check and how to fix problems if they appear.</p>
 
+          <img src="https://i.ytimg.com/vi/TLFMo9WUkXY/maxresdefault.jpg" alt="Zapier account sign up screen" class="article-image">
+
           <h3>1. Set up the accounts and choose how the automation will run</h3>
 
           <p>You will need a Gmail account, a Todoist account, and a Zapier account. You will also need API access to either OpenAI or Anthropic if you want the AI to process every qualifying email automatically.</p>
@@ -489,6 +500,8 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
           <p>There are two ways to connect the tools. You can connect an AI account to Zapier and let a workflow run when an email arrives. You can also connect Zapier to Claude or ChatGPT through Zapier MCP and ask the assistant to create a task during a conversation.</p>
 
           <p>We will use the first method for the main workflow. It can run when you are away from your computer. The second method is useful when you are already discussing an email with an assistant and want to create one task on request.</p>
+
+          <img src="https://images.ctfassets.net/lzny33ho1g45/5GsWn2I3zwgwFU0RgRV0Lt/fc04c22a6e221e20f0d55f4fef43bf8a/chatgpt3.png" alt="Zapier for ChatGPT MCP connector overview" class="article-image">
 
           <h3>Connect the AI account to Zapier</h3>
 
@@ -505,6 +518,8 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
           <p>&ldquo;Please revise the opening two paragraphs and add the transport figures from the interview notes. Send the revised draft by Friday, January 8, 2027.&rdquo;</p>
 
           <p>In Gmail, create a label called Editorial action and apply it to the test reply. The label gives you a way to choose which messages enter the workflow. You can leave ordinary correspondence alone.</p>
+
+          <img src="https://integrately.com/blog/wp-content/uploads/2024/11/trigger-action.png" alt="Automation trigger and action flow diagram" class="article-image">
 
           <h3>2. Build the Zap and map the email to a task</h3>
 
@@ -538,6 +553,8 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
 
           <p>Run the action test. This test can create a real task, so open Todoist and inspect the result. Check the project, title, description, and date. A successful test message in Zapier tells you the action ran; the task itself tells you whether the information arrived correctly.</p>
 
+          <img src="https://www.zestminds.com/images/185/zapier-openai-ai-assistant-workflow-hero-banner.png" alt="AI assistant workflow diagram with Zapier and OpenAI" class="article-image">
+
           <h3>3. Test the workflow and connect it to a chat assistant</h3>
 
           <p>The first sample has a clear request and a full date. Before turning on the Zap, send three more test replies that reflect the messages an editor might actually send.</p>
@@ -561,6 +578,8 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
           <p>A simple first version can also keep the message ID in the task description so that duplicates are easier to spot. That helps with review, but it does not prevent duplicates by itself. A lookup before the create action is the better choice when duplicate tasks would cause problems.</p>
 
           <p>Once the tests pass, turn on the Zap and label one real, low-risk email. Check the next run in Zapier's history and compare the task with the original message. Keep the workflow limited to the label until you are comfortable with the results.</p>
+
+          <img src="https://res.cloudinary.com/zapier-media/image/upload/q_auto,f_auto/v1796064805/App%20Directory/AI%20Tools/claude-plugins-zapier-03-connect.png" alt="Claude Plugins Zapier connector screen" class="article-image">
 
           <h3>Connect Zapier directly to Claude or ChatGPT</h3>
 
@@ -658,3 +677,4 @@ title: "Connecting Zapier to Claude or ChatGPT: A Step-by-Step Guide to Running 
   </script>
 </body>
 </html>
+```[cite: 2]
